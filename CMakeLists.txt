@@ -13,7 +13,7 @@ target_include_directories(DS5DongleBattery PRIVATE "${CMAKE_CURRENT_BINARY_DIR}
 target_link_libraries(DS5DongleBattery PRIVATE battery shell32 crypt32 ole32)
 add_custom_command(TARGET DS5DongleBattery POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory
     "${CMAKE_CURRENT_SOURCE_DIR}/web-0.8" "$<TARGET_FILE_DIR:DS5DongleBattery>/web-0.8")
-foreach(doc IN ITEMS LICENSE README.md)
+foreach(doc IN ITEMS LICENSE README.md README.CN.md)
     add_custom_command(TARGET DS5DongleBattery POST_BUILD COMMAND ${CMAKE_COMMAND} -E
         copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/${doc}" "$<TARGET_FILE_DIR:DS5DongleBattery>")
 endforeach()

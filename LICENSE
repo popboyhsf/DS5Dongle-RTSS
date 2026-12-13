@@ -21,4 +21,4 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The upstream 0.8 web distribution and DS5 Bridge Config.ico artwork are excluded from this code license. Third-party components retain their respective terms; see desktop/README.md (README.md in the binary package) and LICENSE-cpp-httplib.txt.
+The upstream 0.8 web distribution and DS5 Bridge Config.ico artwork are excluded from this code license. Third-party components retain their respective terms; see README.md or README.CN.md and LICENSE-cpp-httplib.txt.
