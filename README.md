@@ -1,4 +1,8 @@
-# DS5Dongle Battery · 离线配置与 RTSS 电量
+# 基于DS5Dongle的RTSS电量显示
+
+在游戏里通过 RTSS 查看手柄电量和充电状态，也可以从 Windows 托盘打开离线配置页。
+
+本项目从 [DS5Dongle 的 desktop 目录](https://github.com/popboyhsf/DS5Dongle/tree/ad08d86/desktop) 独立维护。构建桌面程序无需下载固件源码或 Pico SDK。适配器固件请前往 [awalol/DS5Dongle](https://github.com/awalol/DS5Dongle) 获取。
 
 适用于 Windows 10/11 x64、DS5Dongle v0.8.0、DualSense 和 DualSense Edge。
 
@@ -35,9 +39,9 @@
 使用 Visual Studio 2022 的 C++ 桌面开发工具、Windows SDK 和 CMake 3.20 或更新版本。从仓库根目录运行
 
 ```powershell
-cmake -S desktop -B desktop/build -G "Visual Studio 17 2022" -A x64
-cmake --build desktop/build --config Release
-ctest --test-dir desktop/build -C Release --output-on-failure
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
 ```
 
 构建过程可离线完成。构建完成后，`Release` 目录包含程序、使用说明、许可和完整的 `web-0.8` 目录。网页文件缺失或校验失败时，请重新解压发布包。`battery_checks.exe --probe` 可读取一次真实固件版本和电量。
@@ -51,4 +55,4 @@ ctest --test-dir desktop/build -C Release --output-on-failure
 | 0.8 原版网页与美术资源 | 此版本随包保留[上游 0.8 发布版](https://ds5-0.8.awalol.eu.org/)的原始文件。文件清单和固定哈希见 web_assets.cmake。[网页 0.8 源码](https://github.com/awalol/ds5dongle-config-web/tree/0.8)及打包依赖保留各自权利和声明。 |
 | cpp-httplib | [yhirose/cpp-httplib v0.69.0](https://github.com/yhirose/cpp-httplib/tree/v0.69.0)，MIT。本机 HTTP 服务使用原始头文件。随附 LICENSE-cpp-httplib.txt。 |
 | 托盘图标 | 使用 DS5 Bridge Config.ico，来自原版网页应用。图标权利归原权利人。 |
-| RTSS 与固件子模块 | RTSS 由用户单独安装，适用原供应商许可。固件引用的 [WDL](https://github.com/justinfrankel/WDL) 和 [Opus](https://github.com/xiph/opus) 遵循各自许可。 |
+| RTSS | RTSS 由用户单独安装，适用原供应商许可。 |
