@@ -1,4 +1,4 @@
-#include "vendor/cpp-httplib/httplib.h"
+#include <cpp-httplib/httplib.h>
 #include "offline_web.h"
 #include "config_browser.h"
 #include "web_cache.h"

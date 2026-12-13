@@ -4,6 +4,8 @@
 
 See your DualSense or DualSense Edge battery level and charging state in games through RivaTuner Statistics Server (RTSS). The default overlay looks like `DualSense 90% (charging)`. The Windows tray app also includes an offline configurator for controller settings and overlay text.
 
+[Download for Windows x64](https://github.com/popboyhsf/DS5Dongle-RTSS/releases/latest/download/DS5DongleBattery-win-x64.zip)
+
 ## Requirements
 
 - Windows 10 or 11 (x64) and a controller connected through an adapter running [DS5Dongle v0.8.0](https://github.com/awalol/DS5Dongle) firmware.
@@ -50,6 +52,13 @@ Changing the language updates recognized placeholders, hints and the preview. Yo
 
 Templates support repeated placeholders on one line, up to 120 UTF-16 code units. Battery levels follow the firmware’s 10% steps. A full battery reads 100% and an unknown level appears as `?`. Character support depends on the Windows ANSI code page and the RTSS font. The app saves the template under `HKCU\Software\DS5DongleBattery\DisplayTemplate`, separately from the adapter’s flash settings.
 
+## Source layout
+
+- `src/` contains the tray app, controller communication and RTSS overlay. Tests live in `tests/`.
+- `resources/` contains the Windows icon and resource definitions.
+- `web/web-0.8/` contains the original offline configurator. The custom panel, styles and translations live in `web/rtss/`.
+- `cmake/` contains asset verification and embedding scripts. Third-party dependencies live in `vendor/`.
+
 ## Build from source
 
 Install Visual Studio 2022 with the **Desktop development with C++** workload, the Windows SDK and CMake 3.21 or later. The build works offline without the firmware source or Pico SDK. Run these commands in PowerShell from the repository root.
@@ -68,7 +77,7 @@ Run `build\Release\DS5DongleBattery.exe`. The same directory contains the docume
 | --- | --- |
 | Firmware and device protocol | Based on [awalol/DS5Dongle v0.8.0](https://github.com/awalol/DS5Dongle/tree/77d378effcda11abee87f9be1ac31d6518e87560). Copyright © 2026 awalol. See the included [MIT license](./LICENSE). |
 | Desktop code and overlay settings | The desktop additions use the MIT license. The shared memory layout follows `RTSSSharedMemory.h` from the installed RTSS SDK. See the [OSD slot example](https://github.com/spencerhakim/RTSSSharedMemoryNET/blob/master/RTSSSharedMemoryNET/OSD.cpp). |
-| Offline configurator and artwork | The original [0.8 web distribution](https://ds5-0.8.awalol.eu.org/) is bundled unchanged. See `web_assets.cmake` for the file list and pinned hashes. The [0.8 web source](https://github.com/awalol/ds5dongle-config-web/tree/0.8) and bundled dependencies retain their own rights and notices. |
+| Offline configurator and artwork | The original [0.8 web distribution](https://ds5-0.8.awalol.eu.org/) is bundled unchanged. See `cmake/web_assets.cmake` for the file list and pinned hashes. The [0.8 web source](https://github.com/awalol/ds5dongle-config-web/tree/0.8) and bundled dependencies retain their own rights and notices. |
 | cpp-httplib | The local HTTP server uses the original [yhirose/cpp-httplib v0.69.0](https://github.com/yhirose/cpp-httplib/tree/v0.69.0) header. The build copies its MIT license to `LICENSE-cpp-httplib.txt`. |
-| Tray icon | `DS5 Bridge Config.ico` comes from the original web app. Its rights remain with the original owner. |
+| Tray icon | `resources/DS5 Bridge Config.ico` comes from the original web app. Its rights remain with the original owner. |
 | RTSS | Installed separately under its vendor’s license. |
